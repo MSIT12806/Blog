@@ -27,6 +27,12 @@
 
 `src/.vitepress/dist` 與 `src/.vitepress/cache` 屬於編譯或快取產物，不應作為內容或設計規格來源。
 
+### 2.1 Railway 入口站
+
+Railway 使用根目錄的 `Dockerfile` 建置同一套 VitePress 頁面，並由 `Caddyfile` 依 Railway 提供的 `PORT` 提供靜態檔案。首頁發佈於 `/`，文章與其他頁面沿用 VitePress 的路徑。此站作為分享入口，搜尋引擎的 canonical URL 仍指向 GitHub Pages。
+
+Railway 服務設定以 `/` 作為部署就緒檢查，首頁須回傳 HTTP 200。驗收應從公開 HTTPS 網址開啟首頁、文章列表與個人介紹，並確認不存在的網址回傳 HTTP 404。若 Railway 部署失敗，原有 GitHub Pages 網址可繼續作為分享入口。
+
 ## 3. 全站資訊架構
 
 ### 3.1 導覽列

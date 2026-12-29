@@ -1,0 +1,37 @@
+:{$PORT:8080} {
+	encode zstd gzip
+
+	@form path /form /form/*
+	handle @form {
+		route {
+			header Cache-Control "no-store"
+			forward_auth {$MEMBERS_BACKEND:personalweb-backend.railway.internal:8080} {
+				uri /internal/tool-access/form
+				header_up X-Forwarded-Proto https
+			}
+			reverse_proxy {$FORM_BACKEND:form.railway.internal:8080} {
+				header_up X-Forwarded-Proto https
+				header_down Cache-Control "no-store"
+				header_down Location "^http://([^/]+)(/form(?:[/?#].*)?)$" "https://$1$2"
+			}
+		}
+	}
+
+	@membership path /account /account/* /members /members/* /admin /admin/* /backend-assets/*
+	handle @membership {
+		reverse_proxy {$MEMBERS_BACKEND:personalweb-backend.railway.internal:8080} {
+			header_up X-Forwarded-Proto https
+		}
+	}
+
+	handle {
+		root * /srv/blog
+		try_files {path} {path}.html
+		file_server
+	}
+
+	handle_errors 404 {
+		rewrite * /404.html
+		file_server
+	}
+}

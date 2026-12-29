@@ -10,6 +10,9 @@ hero:
     alt: Robin
   actions:
     - theme: brand
+      text: 會員專區
+      link: https://robin-portal-production.up.railway.app/members
+    - theme: brand
       text: 接案合作
       link: /services
     - theme: alt
