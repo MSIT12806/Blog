@@ -27,7 +27,9 @@
 
 `src/.vitepress/dist` 與 `src/.vitepress/cache` 屬於編譯或快取產物，不應作為內容或設計規格來源。
 
-### 2.1 Railway 入口站
+### 2.1 Railway 靜態網站
+
+只使用 ./deploy.ps1 部署至 personalweb-blog。公開網域、會員、Form 和 Intugrove 路由由獨立的 robin-portal 管理。勿從 Blog 執行未指定服務的 railway up。
 
 Railway 使用根目錄的 `Dockerfile` 建置同一套 VitePress 頁面，並由 `Caddyfile` 依 Railway 提供的 `PORT` 提供靜態檔案。首頁發佈於 `/`，文章與其他頁面沿用 VitePress 的路徑。此站作為分享入口，搜尋引擎的 canonical URL 仍指向 GitHub Pages。
 

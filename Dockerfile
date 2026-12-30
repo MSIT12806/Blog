@@ -11,3 +11,4 @@ FROM caddy:2-alpine
 COPY Caddyfile /etc/caddy/Caddyfile
 COPY --from=build /app/src/.vitepress/dist /srv/blog
 EXPOSE 8080
+ENV PORT=8080
